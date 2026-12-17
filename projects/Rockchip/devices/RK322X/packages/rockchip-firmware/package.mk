@@ -15,7 +15,8 @@ makeinstall_target() {
     mkdir -p $INSTALL/$(get_full_firmware_dir)/{ssv6051,rtl_bt,brcm}
 
     cp -v $(get_build_dir rkbin)/firmware/wifi/ssv6051-sw.bin $INSTALL/$(get_full_firmware_dir)/
-    cp -v $(get_build_dir rkbin)/firmware/wifi/ssv6051-wifi.cfg $INSTALL/$(get_full_firmware_dir)/
+    # cfg de Armbian (firmware_path=/lib/firmware/, p2p desactivado) en lugar del de rkbin (ruta Android)
+    cp -v ${PKG_DIR}/config/ssv6051-wifi.cfg $INSTALL/$(get_full_firmware_dir)/
     cp -v $(get_build_dir rkbin)/firmware/bluetooth/rtl8723cs_xx_config.bin $INSTALL/$(get_full_firmware_dir)/rtl_bt
     cp -v $(get_build_dir rkbin)/firmware/bluetooth/rtl8723cs_xx_fw.bin $INSTALL/$(get_full_firmware_dir)/rtl_bt
     cp -v $(get_build_dir rkbin)/firmware/wifi/eagle_fw_ate_config_v19.bin $INSTALL/$(get_full_firmware_dir)/
