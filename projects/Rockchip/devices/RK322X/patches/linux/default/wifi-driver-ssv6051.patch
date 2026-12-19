@@ -35269,7 +35269,7 @@ new file mode 100644
 index 000000000000..111111111111
 --- /dev/null
 +++ b/drivers/net/wireless/ssv6051/smac/dev.c
-@@ -0,0 +1,3884 @@
+@@ -0,0 +1,3885 @@
 +/*
 + * Copyright (c) 2015 South Silicon Valley Microelectronics Inc.
 + * Copyright (c) 2015 iComm Corporation
@@ -37690,10 +37690,11 @@ index 000000000000..111111111111
 +	return ret;
 +}
 +
-+static int ssv6200_config(struct ieee80211_hw *hw, u32 changed)
++static int ssv6200_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
 +{
 +	struct ssv_softc *sc = hw->priv;
 +	int ret = 0;
++	(void)radio_idx;
 +	mutex_lock(&sc->mutex);
 +	if (changed & IEEE80211_CONF_CHANGE_PS) {
 +		struct ieee80211_conf *conf = &hw->conf;
